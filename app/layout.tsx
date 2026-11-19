@@ -1,30 +1,35 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const title = "Akbar Alfa Rizqy (Abay) | Operations, E-commerce & Digital Systems";
+const description = "Personal portfolio and interactive CV of Akbar Alfa Rizqy (Abay) — Business Operations, E-commerce, Product Thinking, Project Management, and Digital Systems in Bandung.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://articial.tech"),
-  title: "Articial — Akbar Alfa",
-  description:
-    "Akbar Alfa's portfolio across web development, data, and strategy.",
+  metadataBase: new URL("https://articial.me"),
+  title: { default: title, template: "%s | Akbar Alfa Rizqy" },
+  description,
+  authors: [{ name: "Akbar Alfa Rizqy", url: "https://articial.me" }],
+  alternates: { canonical: "/" },
+  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "Articial — Akbar Alfa",
-    description: "Useful digital things across web, data, and strategy.",
-    url: "https://articial.tech",
-    siteName: "Articial",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Articial — Akbar Alfa's multidisciplinary portfolio" }],
-    type: "website",
+    title, description, url: "https://articial.me/", siteName: "Akbar Alfa Rizqy / Articial", locale: "en_US", type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Akbar Alfa Rizqy, operations and digital work, articial.me" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Articial — Akbar Alfa",
-    description: "Useful digital things across web, data, and strategy.",
-    images: ["/og.png"],
-  },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

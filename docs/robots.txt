@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://articial.me
+Sitemap: https://articial.me/sitemap.xml
