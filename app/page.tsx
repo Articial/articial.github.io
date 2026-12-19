@@ -35,28 +35,28 @@ interface HeadlineStatement {
 
 const STATEMENTS: HeadlineStatement[] = [
   {
-    id: "messaging",
-    label: "WhatsApp Hub",
-    contextLabel: "WhatsApp Hub · macOS desktop application",
-    problem: "multi-account messaging",
-    verb: "works",
-    solution: "a Mac app to manage it.",
+    id: "ecommerce-ops",
+    label: "E-commerce operations",
+    contextLabel: "E-commerce operations · Internship case study (PT Multi Garmenjaya)",
+    problem: "product catalogs",
+    verb: "work",
+    solution: "workflows to validate their data.",
   },
   {
     id: "browser-tools",
     label: "Chat Saver",
-    contextLabel: "Chat Saver · Browser extension utility",
+    contextLabel: "Chat Saver · Personal browser utility",
     problem: "browser conversations",
     verb: "work",
     solution: "a tool to export them.",
   },
   {
-    id: "ecommerce-ops",
-    label: "E-commerce operations",
-    contextLabel: "E-commerce operations · Internship case study",
-    problem: "product catalogs",
-    verb: "work",
-    solution: "workflows to validate their data.",
+    id: "messaging",
+    label: "WhatsApp Hub",
+    contextLabel: "WhatsApp Hub · Personal macOS utility",
+    problem: "multi-account messaging",
+    verb: "works",
+    solution: "a Mac app to manage it.",
   },
 ];
 
@@ -488,53 +488,53 @@ const OPS_CHANNELS: OpsChannelDetail[] = [
 
 const selectedWorks = [
   {
-    slug: "whatsapp-hub",
-    kind: "Desktop application",
-    title: "WhatsApp Hub",
-    meta: "macOS Apple Silicon · Electron · v0.2.0",
+    slug: "mgj-operations",
+    kind: "Professional experience · Internship",
+    title: "E-commerce operations",
+    meta: "PT Multi Garmenjaya (Cardinal) · Jun–Aug 2026",
     summary:
-      "Multi-account WhatsApp Web desktop app built on isolated Chromium session partitions. Keeps personal, project, and community sessions separate without browser tab sprawl.",
-    boundary: "Wraps official WhatsApp Web directly; local-first with no relay server.",
-    localHref: "/design-lab/whatsapp-hub-showcase/",
-    techHref: null,
-    linkLabel: "Interactive walkthrough →",
+      "Five-channel catalog handoff mapping across Shopify, Jubelio, Shopee, Blibli, and TikTok Shop, paired with an Excel BOM description workflow and storefront UX/CRO review.",
+    boundary:
+      "Sanitized internship account; 12-month digital operations roadmap delivered as a proposal, not a production rollout.",
+    localHref: "/work/mgj-operations/",
+    techHref: "https://articial.tech/work/mgj-operations",
+    linkLabel: "Process note →",
+  },
+  {
+    slug: "sora-living",
+    kind: "Fictional concept · Prototype",
+    title: "SORA Living",
+    meta: "Four-surface commerce & inventory prototype",
+    summary:
+      "Storefront, studio site, inventory workspace, and inquiry flow designed for a fictional interiors brand.",
+    boundary: "Browser-local simulation for a fictional business — no real client or live commerce integration.",
+    localHref: "/work/sora-living/",
+    techHref: "https://articial.tech/work/sora",
+    linkLabel: "Case study note →",
   },
   {
     slug: "chat-saver",
-    kind: "Browser utility",
+    kind: "Personal utility · Browser extension",
     title: "Chat Saver",
     meta: "Chrome Extension MV3 · TypeScript",
     summary:
       "Local browser extension that exports the AI conversation currently rendered in an active tab into Markdown, JSON, plain text, or a ZIP archive.",
-    boundary: "Reads rendered tab DOM locally only; best-effort export.",
+    boundary: "Reads rendered tab DOM locally only; best-effort personal utility.",
     localHref: "/work/chat-saver/",
     techHref: "https://github.com/articial/chat-saver",
     linkLabel: "Process note →",
   },
   {
-    slug: "mgj-operations",
-    kind: "E-commerce operations",
-    title: "E-commerce operations",
-    meta: "PT Multi Garmenjaya · Jun–Aug 2026",
+    slug: "whatsapp-hub",
+    kind: "Personal utility · Desktop app",
+    title: "WhatsApp Hub",
+    meta: "macOS Apple Silicon · Electron · v0.2.0",
     summary:
-      "Five-channel catalog handoff mapping across Shopify, Jubelio, Shopee, Blibli, and TikTok Shop, paired with an Excel BOM description workflow and storefront UX/CRO review.",
-    boundary:
-      "Sanitized internship account; 12-month digital operations roadmap delivered as a proposal.",
-    localHref: "/work/mgj-operations/",
-    techHref: null,
-    linkLabel: "Process note →",
-  },
-  {
-    slug: "sora-living",
-    kind: "Concept study",
-    title: "SORA Living",
-    meta: "Four-surface commerce & inventory prototype",
-    summary:
-      "Storefront, studio site, inventory workspace, and inquiry flow designed for a fictional interiors brand.",
-    boundary: "Browser-local simulation for a fictional business.",
-    localHref: "/work/sora-living/",
-    techHref: null,
-    linkLabel: "Case study note →",
+      "Multi-account WhatsApp Web desktop app built on isolated Chromium session partitions. Keeps personal, project, and community sessions separate without browser tab sprawl.",
+    boundary: "Wraps official WhatsApp Web directly; local-first personal utility with no relay server.",
+    localHref: "/design-lab/whatsapp-hub-showcase/",
+    techHref: "https://github.com/articial/whatsapp-hub",
+    linkLabel: "Interactive walkthrough →",
   },
 ] as const;
 
@@ -550,6 +550,7 @@ const experienceEntries = [
     ],
     links: [
       { label: "Read the catalog workflow →", href: "/work/mgj-operations/", internal: true },
+      { label: "Full case on articial.tech ↗", href: "https://articial.tech/work/mgj-operations", internal: false },
     ],
   },
   {
@@ -676,7 +677,7 @@ export default function Home() {
       if (document.activeElement?.tagName === "INPUT" || document.activeElement?.tagName === "TEXTAREA") {
         return;
       }
-      if (statementIndex === 0) {
+      if (STATEMENTS[statementIndex].id === "messaging") {
         if (e.key === "1") {
           setIsCyclePaused(true);
           setActiveAccountId("whatsapp-1");
@@ -1181,13 +1182,21 @@ export default function Home() {
 
                   <div className="hp-stage-caption">
                     <p>
-                      <strong>WhatsApp Hub</strong> · {selectedWorks[0].meta}. {selectedWorks[0].summary}{" "}
-                      {selectedWorks[0].boundary} Interactive WebContentsView preview with fictional chats; current partition: <code>{activeHubAccount.partition}</code>.
+                      <strong>WhatsApp Hub</strong> · {selectedWorks[3].meta}. {selectedWorks[3].summary}{" "}
+                      {selectedWorks[3].boundary} Interactive WebContentsView preview with fictional chats; current partition: <code>{activeHubAccount.partition}</code>.
                     </p>
                     <div className="hp-stage-caption-links">
                       <Link href="/design-lab/whatsapp-hub-showcase/" className="hp-text-link">
                         Interactive walkthrough &rarr;
                       </Link>
+                      <a
+                        href="https://github.com/articial/whatsapp-hub"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hp-text-link muted"
+                      >
+                        GitHub repository ↗
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -1299,6 +1308,14 @@ export default function Home() {
                       <Link href="/work/mgj-operations/" className="hp-text-link">
                         Read case study &rarr;
                       </Link>
+                      <a
+                        href="https://articial.tech/work/mgj-operations"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hp-text-link muted"
+                      >
+                        Full writeup on articial.tech ↗
+                      </a>
                     </div>
                   </div>
 
@@ -1354,9 +1371,13 @@ export default function Home() {
               </h2>
               <div className="hp-section-head-note">
                 <p className="hp-section-lead">
-                  Software builds, browser utilities, and e-commerce operations case studies. Web tools at{" "}
+                  Software builds, browser utilities, and e-commerce operations case studies. Extended writeups on{" "}
+                  <a href="https://articial.tech" className="hp-text-link">articial.tech</a> and web tools at{" "}
                   <a href="https://articial.app" className="hp-text-link">articial.app</a>.
                 </p>
+                <a href="https://articial.tech" className="hp-text-link hp-archive-action">
+                  Open articial.tech ↗
+                </a>
               </div>
             </div>
 
@@ -1381,11 +1402,14 @@ export default function Home() {
                         {item.linkLabel}
                       </Link>
                     )}
-                    {item.techHref && (
-                      <a href={item.techHref} target="_blank" rel="noopener noreferrer" className="hp-text-link muted">
-                        GitHub ↗
-                      </a>
-                    )}
+                    <a
+                      href={item.techHref}
+                      target={item.techHref.startsWith("http") ? "_blank" : undefined}
+                      rel={item.techHref.startsWith("http") ? "noopener noreferrer" : undefined}
+                      className="hp-text-link muted"
+                    >
+                      {item.techHref.includes("github.com") ? "GitHub ↗" : "Case study ↗"}
+                    </a>
                   </div>
                 </article>
               ))}
@@ -1484,7 +1508,7 @@ export default function Home() {
                     Bachelor of Management in Telecommunications and Informatics Business Management
                   </p>
                   <p className="hp-edu-desc">
-                    Operations Management concentration, with coursework in business data analytics, e-commerce, project management, supply chain management, and econometrics. My undergraduate research examines factors associated with satisfaction and intention to reuse MRT Jakarta.
+                    Operations Management concentration (GPA 3.53/4.00, 123 credits completed; Telkom University EPrT 543, valid until Nov 2028), with coursework in business data analytics, e-commerce, project management, supply chain management, and econometrics. My undergraduate research examines factors associated with satisfaction and intention to reuse MRT Jakarta.
                   </p>
                 </article>
 
@@ -1528,6 +1552,9 @@ export default function Home() {
                   <a href="https://github.com/Articial" target="_blank" rel="noopener noreferrer">
                     GitHub ↗
                   </a>
+                  <a href="https://articial.tech" target="_blank" rel="noopener noreferrer">
+                    articial.tech ↗
+                  </a>
                   <a href="https://articial.app" target="_blank" rel="noopener noreferrer">
                     articial.app ↗
                   </a>
@@ -1549,6 +1576,7 @@ export default function Home() {
             </span>
           </div>
           <div className="hp-footer-links">
+            <a href="https://articial.tech">articial.tech</a>
             <a href="https://articial.app">articial.app</a>
             <a href="#top">Top &uarr;</a>
           </div>
