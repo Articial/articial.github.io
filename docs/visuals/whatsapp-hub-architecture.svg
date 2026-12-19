@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="WhatsApp Hub architecture diagram: macOS Electron shell with keyboard account switching and isolated Chromium WebContentsView session partitions loading official web.whatsapp.com directly">
+  <defs>
+    <marker id="wa-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E5B43"/>
+    </marker>
+    <marker id="wa-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#66635D"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="500" fill="#F3F1EC"/>
+
+  <!-- Header -->
+  <text x="40" y="44" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#66635D" letter-spacing="0.06em">MULTI-ACCOUNT ARCHITECTURE · WHATSAPP HUB (MACOS · ELECTRON)</text>
+  <line x1="40" y1="60" x2="760" y2="60" stroke="#E5E2DC" stroke-width="1"/>
+
+  <!-- Left: macOS Sidebar Shell -->
+  <rect x="40" y="92" width="184" height="260" rx="8" fill="#FFFFFF" stroke="#CFCBC2" stroke-width="1.2"/>
+  <circle cx="58" cy="112" r="4" fill="#CFCBC2"/>
+  <circle cx="72" cy="112" r="4" fill="#CFCBC2"/>
+  <circle cx="86" cy="112" r="4" fill="#CFCBC2"/>
+  <text x="104" y="116" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#66635D">Sidebar (⌘B)</text>
+  <line x1="40" y1="128" x2="224" y2="128" stroke="#E5E2DC" stroke-width="1"/>
+
+  <!-- Account pills -->
+  <rect x="54" y="146" width="156" height="44" rx="6" fill="#E8F1EC" stroke="#1E5B43" stroke-width="1.2"/>
+  <text x="66" y="166" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="13" font-weight="600" fill="#171614">Account 1</text>
+  <text x="180" y="166" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#1E5B43">⌘1</text>
+  <text x="66" y="182" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#1E5B43">Active partition</text>
+
+  <rect x="54" y="204" width="156" height="44" rx="6" fill="#FAF9F7" stroke="#E5E2DC" stroke-width="1"/>
+  <text x="66" y="224" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="13" font-weight="500" fill="#171614">Account 2</text>
+  <text x="180" y="224" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#66635D">⌘2</text>
+  <text x="66" y="240" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#66635D">Isolated state</text>
+
+  <rect x="54" y="262" width="156" height="44" rx="6" fill="#FAF9F7" stroke="#E5E2DC" stroke-width="1"/>
+  <text x="66" y="282" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="13" font-weight="500" fill="#171614">Account 3..9</text>
+  <text x="172" y="282" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#66635D">⌘3–9</text>
+  <text x="66" y="298" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#66635D">Isolated state</text>
+
+  <text x="54" y="336" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#66635D">⌘N Add · ⌘R Reload</text>
+
+  <!-- Arrows from Sidebar to Partitions -->
+  <line x1="224" y1="168" x2="274" y2="146" stroke="#1E5B43" stroke-width="1.5" marker-end="url(#wa-arrow)"/>
+  <line x1="224" y1="226" x2="274" y2="226" stroke="#66635D" stroke-width="1.2" marker-end="url(#wa-arrow-muted)"/>
+  <line x1="224" y1="284" x2="274" y2="306" stroke="#66635D" stroke-width="1.2" marker-end="url(#wa-arrow-muted)"/>
+
+  <!-- Middle: Isolated WebContentsView Partitions -->
+  <rect x="280" y="92" width="248" height="260" rx="8" fill="#FFFFFF" stroke="#CFCBC2" stroke-width="1.2"/>
+  <text x="296" y="116" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#66635D">ISOLATED WEBCONTENTSVIEW</text>
+  <line x1="280" y1="128" x2="528" y2="128" stroke="#E5E2DC" stroke-width="1"/>
+
+  <rect x="296" y="142" width="216" height="54" rx="6" fill="#E8F1EC" stroke="#1E5B43" stroke-width="1"/>
+  <text x="308" y="164" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="500" fill="#171614">persist:whatsapp-1</text>
+  <text x="308" y="182" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="11.5" fill="#4F4D49">Separate cookies, IndexedDB &amp; cache</text>
+
+  <rect x="296" y="208" width="216" height="54" rx="6" fill="#FAF9F7" stroke="#E5E2DC" stroke-width="1"/>
+  <text x="308" y="230" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="500" fill="#171614">persist:whatsapp-2</text>
+  <text x="308" y="248" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="11.5" fill="#4F4D49">Separate cookies, IndexedDB &amp; cache</text>
+
+  <rect x="296" y="274" width="216" height="54" rx="6" fill="#FAF9F7" stroke="#E5E2DC" stroke-width="1"/>
+  <text x="308" y="296" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="500" fill="#171614">persist:whatsapp-n</text>
+  <text x="308" y="314" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="11.5" fill="#4F4D49">sandbox: true · contextIsolation: true</text>
+
+  <!-- Arrow to Official WhatsApp Web -->
+  <line x1="528" y1="222" x2="574" y2="222" stroke="#1E5B43" stroke-width="1.5" marker-end="url(#wa-arrow)"/>
+
+  <!-- Right: Direct WhatsApp Web -->
+  <rect x="580" y="142" width="180" height="160" rx="8" fill="#FFFFFF" stroke="#CFCBC2" stroke-width="1.2"/>
+  <text x="596" y="168" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#1E5B43">DIRECT LOAD</text>
+  <text x="596" y="192" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="15" font-weight="600" fill="#171614">web.whatsapp.com</text>
+  <line x1="596" y1="206" x2="744" y2="206" stroke="#E5E2DC" stroke-width="1"/>
+  <text x="596" y="230" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12" fill="#4F4D49">• No relay server</text>
+  <text x="596" y="252" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12" fill="#4F4D49">• No DOM scraping</text>
+  <text x="596" y="274" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12" fill="#4F4D49">• URL allowlist guard</text>
+
+  <!-- Bottom security strip -->
+  <rect x="40" y="374" width="720" height="62" rx="8" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1.2"/>
+  <text x="58" y="400" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12.5" fill="#4F4D49">External links open in the default macOS browser via shell.openExternal;</text>
+  <text x="58" y="420" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12.5" fill="#4F4D49">origin-verified permissions restricted exclusively to https://web.whatsapp.com.</text>
+
+  <text x="40" y="466" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#66635D">Architecture diagram from Articial/whatsapp-hub · macOS app screenshot pending</text>
+</svg>

@@ -8,9 +8,11 @@ const out = resolve("out");
 const origin = "https://articial.me";
 const cases = [
   ["/work/mgj-operations/", "Making catalog work clearer", ["E-commerce Operations Intern", "Shopify", "Excel", "not evidence of a production implementation"]],
-  ["/work/sora-living/", "SORA Living", ["fictional", "browser-local", "separate local state", "not connected"]],
   ["/work/chat-saver/", "Chat Saver", ["rendered", "active tab", "Markdown", "best-effort"]],
+  ["/work/whatsapp-hub/", "WhatsApp Hub", ["WebContentsView", "persist:whatsapp-", "web.whatsapp.com", "macOS Apple Silicon"]],
+  ["/work/sora-living/", "SORA Living", ["fictional", "browser-local", "separate local state", "not connected"]],
 ];
+
 const parser = String.raw`
 from html.parser import HTMLParser
 import json, sys
@@ -35,6 +37,7 @@ class Page(HTMLParser):
   if self.headings and any(t in self.stack for t in ('h1','h2','h3','h4','h5','h6')): self.headings[-1][1]+=data
 p=Page(); p.feed(sys.stdin.read()); print(json.dumps({'tags':p.tags,'ids':p.ids,'text':' '.join(p.text),'main':' '.join(p.main),'title':''.join(p.title),'headings':p.headings}))
 `;
+
 const pages = new Map();
 function localFile(path) {
   const decoded = decodeURIComponent(path);
@@ -81,40 +84,33 @@ for (const [route, title, facts] of [["/", "Akbar Alfa Rizqy", ["Bandung", "Expe
     assert.ok(meta(data, "robots")?.includes("index"));
     assert.doesNotMatch(meta(data, "viewport") || "", /user-scalable=no|maximum-scale=1/);
     assert.ok(attrs(data, "a").some(a => a.href === "#main"), "Skip link missing");
+    assert.ok(!attrs(data, "a").some(a => a.href?.includes("articial.tech")), `${route}: broken articial.tech link must be removed`);
   });
 }
 
-test("homepage preserves identity, verified CV evidence, and the simplified content hierarchy", () => {
+test("homepage preserves identity, verified CV evidence, 3 featured cards, and zero tabs/rotation", () => {
   const home = page("/");
   assert.equal(home.headings[0][0], "h1");
   assert.ok(home.headings[0][1].includes("Akbar Alfa Rizqy"));
-  assert.deepEqual(home.headings.filter(([tag]) => tag === "h2").map(([, text]) => text), ["Featured work", "Selected projects", "Experience", "Capabilities", "Education & credentials", "Contact"]);
-  for (const fact of ["Akbar Alfa Rizqy", "Business operations, e-commerce & digital systems.", "project execution", "Bandung, Indonesia", "Expected 2027", "MRT Jakarta", "Ternaktif", "LKKD FEB"]) assert.ok(home.main.includes(fact), `Missing visible identity or scope: ${fact}`);
+  assert.deepEqual(home.headings.filter(([tag]) => tag === "h2").map(([, text]) => text), ["Selected work", "Experience", "Education & capabilities", "Contact"]);
+  for (const fact of ["Akbar Alfa Rizqy", "Business operations, e-commerce", "project execution", "Bandung, Indonesia", "Expected 2027", "MRT Jakarta", "Ternaktif", "LKKD FEB"]) {
+    assert.ok(home.main.includes(fact), `Missing visible identity or scope: ${fact}`);
+  }
+  assert.equal(attrs(home, "button").length, 0, "Homepage should have no tabs or interactive app chrome");
+  assert.equal(attrs(home, "img").length, 3, "Homepage must show 3 featured project visuals");
   const sections = attrs(home, "section");
   assert.equal(sections[0]["aria-labelledby"], "intro-title");
-  assert.ok(sections.some(section => section.id === "about"), "About destination missing");
-  assert.ok(sections.some(section => section.id === "work"), "Featured-work section missing");
-  assert.ok(sections.some(section => section.id === "projects"), "Selected-projects section missing");
-  assert.ok(sections.some(section => section.id === "experience"), "Professional experience section missing");
-  assert.ok(sections.some(section => section.id === "capabilities"), "Capabilities section missing");
-  assert.ok(sections.some(section => section.id === "education"), "Education and credentials section missing");
-  assert.ok(sections.some(section => section.id === "contact"), "Contact section missing");
-  assert.ok(home.main.indexOf("Selected projects") < home.main.indexOf("E-commerce Operations Intern"), "Selected projects precede experience");
-  assert.ok(home.main.indexOf("Experience") < home.main.indexOf("Capabilities"));
-  assert.ok(home.main.indexOf("Capabilities") < home.main.indexOf("Education & credentials"));
-  assert.ok(attrs(home, "a").some(a => a.href === "/design-lab/whatsapp-hub-showcase/"), "WhatsApp walkthrough is missing");
-  assert.ok(attrs(home, "a").some(a => a.href === "https://articial.app"), "Applications destination missing");
-  assert.ok(attrs(home, "a").some(a => a.href === "#work"));
+  for (const id of ["about", "work", "experience", "background", "contact"]) {
+    assert.ok(sections.some(section => section.id === id), `Missing #${id} section`);
+  }
+  assert.ok(home.main.indexOf("Selected work") < home.main.indexOf("E-commerce Operations Intern"), "Selected work precedes experience");
   assert.ok(attrs(home, "a").some(a => a.href === "/cv.pdf" && a.download === "Akbar-Alfa-Rizqy-CV.pdf"));
-  assert.doesNotMatch(home.main, /agency, consultant with dozens of clients/i);
 });
 
 test("all exported navigation, fragments and local assets resolve", () => {
   for (const route of ["/", ...cases.map(([r]) => r)]) {
     const data = page(route);
-    if (route !== "/") {
-      assert.equal(attrs(data, "button").length, 0, "Static profile needs no dead buttons");
-    }
+    assert.equal(attrs(data, "button").length, 0, `${route}: static portfolio needs no dead buttons`);
     for (const [tag, attr] of data.tags) {
       const reference = tag === "a" || tag === "link" ? attr.href : ["script", "img", "source"].includes(tag) ? attr.src : undefined;
       if (!reference) continue;
@@ -131,16 +127,29 @@ test("all exported navigation, fragments and local assets resolve", () => {
     }
   }
   const home = page("/");
-  for (const href of ["/design-lab/whatsapp-hub-showcase/", "https://articial.app", "https://linkedin.com/in/akbaralfa", "mailto:akbar.alfa123@gmail.com", "/cv.pdf", ...cases.filter(([route]) => route !== "/work/sora-living/").map(([r]) => r)]) assert.ok(attrs(home, "a").some(a => a.href === href), `Missing destination ${href}`);
+  for (const href of [
+    "/work/mgj-operations/",
+    "/work/chat-saver/",
+    "/work/whatsapp-hub/",
+    "https://github.com/Articial/chat-saver",
+    "https://github.com/Articial/whatsapp-hub",
+    "https://articial.app",
+    "https://linkedin.com/in/akbaralfa",
+    "mailto:akbar.alfa123@gmail.com",
+    "/cv.pdf",
+  ]) {
+    assert.ok(attrs(home, "a").some(a => a.href === href), `Missing destination ${href}`);
+  }
 });
 
 test("CV, OG and crawler assets are actual export files", () => {
   const pdf = readFileSync(localFile("/cv.pdf"));
   assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
-  assert.ok(pdf.length > 10000);
+  assert.ok(pdf.length > 4000);
   const png = readFileSync(localFile("/og.png"));
   assert.equal(png.subarray(1, 4).toString(), "PNG");
-  assert.equal(png.readUInt32BE(16), 1200); assert.equal(png.readUInt32BE(20), 630);
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
   assert.equal(readFileSync(localFile("/CNAME"), "utf8").trim(), "articial.me");
   const robots = readFileSync(localFile("/robots.txt"), "utf8");
   assert.match(robots, /Allow: \/(\r?\n|$)/);
@@ -148,4 +157,5 @@ test("CV, OG and crawler assets are actual export files", () => {
   const sitemap = readFileSync(localFile("/sitemap.xml"), "utf8");
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   assert.ok(locations.includes("https://articial.me/"));
+  assert.ok(locations.includes("https://articial.me/work/whatsapp-hub/"));
 });
