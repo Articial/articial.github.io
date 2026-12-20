@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Five-channel e-commerce catalog handoff workflow: Excel item and BOM workbook to validation and human review, through Jubelio omnichannel hub to Shopify, Shopee, Blibli, and TikTok Shop">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#66635D"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E5B43"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="500" fill="#F3F1EC"/>
+
+  <!-- Header metadata -->
+  <text x="40" y="44" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#66635D" letter-spacing="0.06em">CATALOG HANDOFF WORKFLOW · PT MULTI GARMENJAYA (CARDINAL)</text>
+  <line x1="40" y1="60" x2="760" y2="60" stroke="#E5E2DC" stroke-width="1"/>
+
+  <!-- Stage 1: Source & BOM -->
+  <rect x="40" y="108" width="164" height="176" rx="8" fill="#FFFFFF" stroke="#CFCBC2" stroke-width="1.2"/>
+  <text x="56" y="134" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#66635D">01 · SOURCE</text>
+  <text x="56" y="158" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="15" font-weight="600" fill="#171614">Excel Workbook</text>
+  <line x1="56" y1="172" x2="188" y2="172" stroke="#E5E2DC" stroke-width="1"/>
+  <text x="56" y="196" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12.5" fill="#4F4D49">• Item &amp; BOM codes</text>
+  <text x="56" y="220" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12.5" fill="#4F4D49">• Lookup matching</text>
+  <text x="56" y="244" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12.5" fill="#4F4D49">• Structured prompts</text>
+  <text x="56" y="268" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12.5" fill="#4F4D49">• Spec attributes</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="204" y1="196" x2="236" y2="196" stroke="#1E5B43" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+
+  <!-- Stage 2: Validation & Review -->
+  <rect x="242" y="108" width="168" height="176" rx="8" fill="#E8F1EC" stroke="#1E5B43" stroke-width="1.2"/>
+  <text x="258" y="134" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#1E5B43">02 · GATE</text>
+  <text x="258" y="158" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="15" font-weight="600" fill="#171614">Validation Gate</text>
+  <line x1="258" y1="172" x2="394" y2="172" stroke="#C5D9CE" stroke-width="1"/>
+  <text x="258" y="196" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12.5" fill="#171614">• Formula checks</text>
+  <text x="258" y="220" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12.5" fill="#171614">• Flag missing fields</text>
+  <text x="258" y="244" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12.5" fill="#171614">• Human copy review</text>
+  <text x="258" y="268" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12.5" fill="#171614">• Pre-upload sign-off</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="410" y1="196" x2="442" y2="196" stroke="#1E5B43" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+
+  <!-- Stage 3: Jubelio Hub -->
+  <rect x="448" y="132" width="132" height="128" rx="8" fill="#FFFFFF" stroke="#CFCBC2" stroke-width="1.2"/>
+  <text x="464" y="158" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#66635D">03 · HUB</text>
+  <text x="464" y="182" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="15" font-weight="600" fill="#171614">Jubelio</text>
+  <text x="464" y="204" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12" fill="#4F4D49">Omnichannel</text>
+  <text x="464" y="222" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12" fill="#4F4D49">catalog hub</text>
+  <text x="464" y="244" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#66635D">5-channel map</text>
+
+  <!-- Branch lines from Jubelio to 4 Storefronts -->
+  <path d="M 580 196 L 604 196 M 604 108 L 604 284" stroke="#66635D" stroke-width="1.2" fill="none"/>
+  <line x1="604" y1="108" x2="626" y2="108" stroke="#66635D" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="604" y1="167" x2="626" y2="167" stroke="#66635D" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="604" y1="225" x2="626" y2="225" stroke="#66635D" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="604" y1="284" x2="626" y2="284" stroke="#66635D" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: 4 Storefronts -->
+  <g>
+    <rect x="632" y="86" width="128" height="44" rx="6" fill="#FFFFFF" stroke="#CFCBC2" stroke-width="1.2"/>
+    <text x="646" y="106" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#171614">Shopify</text>
+    <text x="646" y="122" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#66635D">Brand storefront</text>
+
+    <rect x="632" y="145" width="128" height="44" rx="6" fill="#FFFFFF" stroke="#CFCBC2" stroke-width="1.2"/>
+    <text x="646" y="165" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#171614">Shopee</text>
+    <text x="646" y="181" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#66635D">Marketplace</text>
+
+    <rect x="632" y="203" width="128" height="44" rx="6" fill="#FFFFFF" stroke="#CFCBC2" stroke-width="1.2"/>
+    <text x="646" y="223" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#171614">Blibli</text>
+    <text x="646" y="239" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#66635D">Marketplace</text>
+
+    <rect x="632" y="262" width="128" height="44" rx="6" fill="#FFFFFF" stroke="#CFCBC2" stroke-width="1.2"/>
+    <text x="646" y="282" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#171614">TikTok Shop</text>
+    <text x="646" y="298" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#66635D">Social commerce</text>
+  </g>
+
+  <!-- Bottom feedback / UX-CRO Audit bar -->
+  <rect x="40" y="346" width="720" height="88" rx="8" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="1.2"/>
+  <text x="58" y="372" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#1E5B43" letter-spacing="0.04em">DELIVERABLES · INTERNSHIP (JUN–AUG 2026)</text>
+  <text x="58" y="396" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12.5" fill="#4F4D49">Storefront UX/CRO audit across navigation, product pages, search, cart, and checkout</text>
+  <text x="58" y="416" font-family="'Instrument Sans', -apple-system, sans-serif" font-size="12.5" fill="#4F4D49">→ prioritized backlog, proof of concept, and 12-month digital operations roadmap proposal.</text>
+
+  <!-- Footer boundary note -->
+  <text x="40" y="466" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#66635D">Sanitized process diagram from internship case study · Proposal, not a production rollout</text>
+</svg>
